@@ -8,7 +8,7 @@ While splice-altering *GATA1* mutations cannot be directly mapped from standard 
 
 ## 1. Coverage Density Plot for Visualizing *GATA1* Exon 2 Splicing
 
-Please refer to the script **[`coverage_density_plot_split_by_celltype.py`](./coverage_density_plot_split_by_celltype.py)** to generate pseudo-bulk coverage tracks.
+Please refer to the script **[`Coverage_density_plot_split_by_celltype.py`](./Coverage_density_plot_split_by_celltype.py)** to generate pseudo-bulk coverage tracks.
 
 This script splits aligned BAM files by cell type (or cluster) and generates cell-type-resolved coverage density plots across the *GATA1* locus. For the required cell-type annotation format, please refer to **[`Celltype_example.csv`](./Celltype_example.csv)**.
 
