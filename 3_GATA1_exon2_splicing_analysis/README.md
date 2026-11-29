@@ -1,43 +1,28 @@
-While splice-altering mutations could not be mapped due to splicing out of exon 2 in
-mature mRNA, expression of these variants could be shown at pseudo-bulk level through cluster/celltype-
-specific junction-read patterns (coverage density plots) and at single cell level by per-cell splicing
-metrics (PSI) showing cells lacking GATA1 exon 2 reads. 
+# GATA1 Exon 2 Splicing Analysis (Pseudo-Bulk & Single-Cell)
 
-## Coverge density plot for visulizing the GATA1 exon2 splicing
-refer ro the script **coverage_density_plot_split_by_celltype.py**
+While splice-altering *GATA1* mutations cannot be directly mapped from standard cDNA reads due to the skipping of **exon 2** in mature mRNA, the expression of these variants can be characterized at two complementary resolutions:
+1. **Pseudo-bulk level:** Cluster- or cell-type-specific junction-read patterns visualized via coverage density plots.
+2. **Single-cell level:** Per-cell Percent Spliced-In (**PSI**) metrics identifying individual cells lacking *GATA1* exon 2 reads.
 
-BAM files can be split by celltype and showing with celltype level coverage densityplot. for the celltype table format please refer to Celltype_example.csv
+---
 
+## 1. Coverage Density Plot for Visualizing *GATA1* Exon 2 Splicing
 
-## Calculate GATA1-splicing matrices at single cell level
+Please refer to the script **[`coverage_density_plot_split_by_celltype.py`](./coverage_density_plot_split_by_celltype.py)** to generate pseudo-bulk coverage tracks.
 
-Run the script `run_pysam_psi.umi_bc.copy.py` to calculate the PSI of regions of interest.
-PSI = inclusion count / (inclusion count + exclusion count) normalized by length
+This script splits aligned BAM files by cell type (or cluster) and generates cell-type-resolved coverage density plots across the *GATA1* locus. For the required cell-type annotation format, please refer to **[`Celltype_example.csv`](./Celltype_example.csv)**.
 
-Usage:
-```
+---
+
+## 2. Calculate *GATA1* Splicing Metrics (PSI) at the Single-Cell Level
+
+Run **[`run_pysam_psi.umi_bc.copy.py`](./run_pysam_psi.umi_bc.copy.py)** to compute per-cell PSI values across genomic regions of interest:
+
+$$\text{PSI} = \frac{\text{Inclusion count (length-normalized)}}{\text{Inclusion count (length-normalized)} + \text{Exclusion count (length-normalized)}}$$
+
+### Usage
+```bash
 python run_pysam_psi.umi_bc.copy.py \
        -b file.bed \
        -m metadata.tsv \
-       -o output.tsv \
-```
-Where the metadata file is a tab-separated file with the bam files you wish to use (Similar to the fofn file):
-
-```    
-bam   sample   cluster
-sample1.cls1.bam   sample1       cluster1
-sample1.cls2.bam   sample1       cluster2
-```
-
-The bed file should contain the regions of interest, with the following columns:
-
-```
-chrom	start	       end	       name	       score	strand
-chrX	48791090   48791329     Exon2_splicing	         -1	   +
-```
-
-The `name` column is used to identify the region in the output file.
-The `score` column is not used, but it is required for compatibility. Fill in with -1 or 0.
-
-
-
+       -o output.tsv
