@@ -1,3 +1,9 @@
+## Coverge density plot for visulize the GATA1 exon2 splicing
+refer ro the script 
+
+
+
+
 ## Calculate PSI
 
 Run the script `run_pysam_psi.umi_bc.copy.py` to calculate the PSI of regions of interest.
