@@ -14,7 +14,7 @@ from matplotlib.ticker import MaxNLocator, ScalarFormatter
 # ============================================================
 
 bam_files = {
-    "MLDS65_d0": "/Volumes/Yue_4/data_backup/cellranger/S-26-1837/outs/possorted_genome_bam.bam"
+    "MLDS65_d0": "/Volumes/Yue_4/BAM/possorted_genome_bam.bam"
 }
 
 
@@ -23,7 +23,7 @@ bam_files = {
 # ============================================================
 
 sample_display_names = {
-     "MLDS65_d0": "MLDS65_d0"
+     "MLDS": "MLDS"
 }
 
 
@@ -31,11 +31,11 @@ sample_display_names = {
 # 3. Annotation and output
 # ============================================================
 
-annotation_file = "/Users/yue/MLDS65d0_celltype_11162026.csv"
+annotation_file = "/Users/yue/MLDS_celltype.csv"
 
 gtf_file = "/Users/yue/gencode.v32.annotation.gtf"
 
-output_dir = "/Users/yue/GATA1_bridge_mainblast_coverage_11162026"
+output_dir = "/Users/yue/GATA1_celltype_coverage"
 
 os.makedirs(output_dir, exist_ok=True)
 
