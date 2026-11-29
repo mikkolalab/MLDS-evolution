@@ -6,7 +6,7 @@ metrics (PSI) showing cells lacking GATA1 exon 2 reads.
 ## Coverge density plot for visulizing the GATA1 exon2 splicing
 refer ro the script **coverage_density_plot_split_by_celltype.py**
 
-BAM files can be split by celltype and showing with celltype level coverage densityplot. for the celltype table format please refer to Celltype_example.
+BAM files can be split by celltype and showing with celltype level coverage densityplot. for the celltype table format please refer to Celltype_example.csv
 
 
 ## Calculate GATA1-splicing matrices at single cell level
