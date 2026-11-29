@@ -16,13 +16,30 @@ This script splits aligned BAM files by cell type (or cluster) and generates cel
 
 ## 2. Calculate *GATA1* Splicing Metrics (PSI) at the Single-Cell Level
 
-Run **[`run_pysam_psi.umi_bc.copy.py`](./run_pysam_psi.umi_bc.copy.py)** to compute per-cell PSI values across genomic regions of interest:
+Run the script `run_pysam_psi.umi_bc.copy.py` to calculate the PSI of regions of interest.
+PSI = inclusion count / (inclusion count + exclusion count) normalized by length
 
-$$\text{PSI} = \frac{\text{Inclusion count (length-normalized)}}{\text{Inclusion count (length-normalized)} + \text{Exclusion count (length-normalized)}}$$
+Usage:
+```
+python run_pysam_psi.umi_bc.copy.py \
+       -b file.bed \
+       -m metadata.tsv \
+       -o output.tsv \
+```
+Where the metadata file is a tab-separated file with the bam files you wish to use (Similar to the fofn file):
 
-### Input Arguments & Files
+```    
+bam   sample   cluster
+sample1.cls1.bam   sample1       cluster1
+sample1.cls2.bam   sample1       cluster2
+```
 
-* **`-b / --bed` (`file.bed`)**: A standard 6-column tab-separated BED file defining the target genomic regions of interest:
-  ```tsv
-  chrom	start	end	name	score	strand
-  chrX	48791090	48791329	Exon2_splicing	-1	+
+The bed file should contain the regions of interest, with the following columns:
+
+```
+chrom	start	       end	       name	       score	strand
+chrX	48791090   48791329     Exon2_splicing	         -1	   +
+```
+
+The `name` column is used to identify the region in the output file.
+The `score` column is not used, but it is required for compatibility. Fill in with -1 or 0.
