@@ -1,0 +1,3 @@
+﻿gene,transcript,mut,strand,REF,ALT,chrom,pos
+GATA1,X,CMK_GATA1_GGA/G,+,GGA,G,chrX,48791112
+GATA1,X,CMK_GATA1_T/C,+,T,C,chrX,48791116
